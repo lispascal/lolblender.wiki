@@ -1,8 +1,8 @@
-(Note: Copied from (here)[https://code.google.com/p/lolblender/wiki/fileFormats], original author Zac Berkowitz)
-LoL file format details
+(Note: Copied from [here](https://code.google.com/p/lolblender/wiki/fileFormats], original author Zac Berkowitz)
+# LoL file format details
 Much of my understanding of these formats come from examining renticaltape's code for c++ and maya. You can find his post on the leaguecraft.com forums http://forum.leaguecraft.com/showthread.php?tid=7440 and the official LoL forums http://www.leagueoflegends.com/board/showthread.php?t=155064
 
-# LoL Mesh format (.skn files)
+## LoL Mesh format (.skn files)
 LoL mesh files contain the following information useful for modeling
 
 * Mesh vertex locations
@@ -76,7 +76,7 @@ normals | float[3] | 12 | vertex normals
 texcoords | float[2] | 8 | vertex UV coordinates
 		  | 		 | 52 | total
 
-# LoL Skeleton format (.skl files)
+## LoL Skeleton format (.skl files)
 LoL Skeleton files observe the simple format:
 
 Header
