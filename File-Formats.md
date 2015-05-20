@@ -1,4 +1,4 @@
-(Note: Copied from [here](https://code.google.com/p/lolblender/wiki/fileFormats], original author Zac Berkowitz))
+(Note: Copied from [here](https://code.google.com/p/lolblender/wiki/fileFormats]), original author Zac Berkowitz)
 # LoL file format details
 Much of my understanding of these formats come from examining renticaltape's code for c++ and maya. You can find his post on the leaguecraft.com forums http://forum.leaguecraft.com/showthread.php?tid=7440 and the official LoL forums http://www.leagueoflegends.com/board/showthread.php?t=155064
 
