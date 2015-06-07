@@ -5,17 +5,17 @@ Version 1 is the simplest. It has a header, a materials block, a meta-data block
 # Format (Versions 1, 2, and 4)
 Field | Type | Size (bytes) | Condition | Description
 ------|------|--------------|-----------|-------------
-header | SKN File Header  | 8	  | | contains matsExist
+header | [SKN File Header](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#skn-file-header-versions-1-2-and-4)  | 8	  | | contains matsExist
 numMats| int	 | 4  | if matsExist > 0 | number of Material Header blocks
-MaterialHeaders * \[numMats\] | Material Header Data | 80*numMaterials | if matsExist > 0 |
-metaData | Meta-Data block | 12-60 |  | Contains numIndices & numVertices
-indices | Index Data * \[numIndices\]  | 4 * numIndices	  | |
-vertices | Vertex Data * \[numVertices\]  | 52 * numVertices | | 
+MaterialHeaders * \[numMats\] | [Material Header Data](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#material-headers) | 80*numMaterials | if matsExist > 0 |
+metaData | [Meta-Data Block](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#meta-data-block) | 12-60 |  | Contains numIndices & numVertices
+indices | [Index Data](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#single-index-data) * \[numIndices\]  | 4 * numIndices	  | |
+vertices | [Vertex Data](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#single-vertex-data) * \[numVertices\]  | 52 * numVertices | | 
 endTab | int[3] | 12 | version >= 2 | Unknown data
        |        | variable  |       | total   
 
 
-## SKN File Header (Versions 1, 2, and 4)
+## SKN File Header
 Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
 magic | int  | 4	    | 
@@ -23,7 +23,7 @@ version | short | 2			|
 matsExist | short | 2 		| 1 if material headers exist, 0 otherwise
  |  | 8 		| total
 
-### Material Headers
+## Material Headers
 Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
 name | char[64] | 64	    | name of the material
