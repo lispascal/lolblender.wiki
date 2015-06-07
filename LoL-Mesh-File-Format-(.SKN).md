@@ -5,13 +5,14 @@ Version 1 is the simplest. It has a header, a materials block, a meta-data block
 # Format (Versions 1, 2, and 4)
 Field | Type | Size (bytes) | Condition | Description
 ------|------|--------------|-----------|-------------
-header | SKN File Header  | 8	  | 
-numMaterials | int	 | 4  | if header.matHeadersExist > 0 | number of Material Header blocks
-MaterialHeaders * \[numMaterials\] | Material Header Data | 80*numMaterials | if header.matHeadersExist > 0 |
+header | SKN File Header  | 8	  | | contains matHeadersExist
+numMaterials | int	 | 4  | if matHeadersExist > 0 | number of Material Header blocks
+MaterialHeaders * \[numMaterials\] | Material Header Data | 80*numMaterials | if matHeadersExist > 0 |
 metaData | Meta-Data block | 12-60 |  | Contains numIndices & numVertices
 indices | Index Data\[numIndices\]  | 4 * numIndices	  | |
 vertices | Vertex Data\[numVertices\]  | 52 * numVertices | | 
 endTab | int[3] | 12 | version >= 2 | Unknown data
+       |        | variable  |       | total   
 
 
 ## SKN File Header (Versions 1, 2, and 4)
@@ -22,7 +23,7 @@ version | short | 2			|
 matHeadersExist | short | 2 		| 1 if material headers exist, 0 otherwise
  |  | 8 		| total
 
-### Material Headers (Versions 1, 2, and 4) 
+### Material Headers
 Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
 name | char[64] | 64	    | name of the material
@@ -33,7 +34,7 @@ numIndices | int | 4			| Number of indices for this material. Is equal to 3*numb
            |     | 80                   | total
 
 
-## Meta-Data block (Versions 1, 2, and 4)
+## Meta-Data block
 Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
 unknown(v4) | int | 4  | Version 4 only. Should be zero.
@@ -42,7 +43,7 @@ numVertices | int | 4  | number of vertices in the file
 MetaData(v4)| ?   | 48 | Version 4 only. unknown meta data. First byte is 52 (0x34, size of vertex structure), bytes 2-8 are 0. Some part of bytes 25-32 contain health bar vertical alignment (or something that affects it, like model size), probably as a float.
             |     | 12, 60(v4) | total
 
-## Single Index Data (Versions 1, 2, and 4)
+## Single Index Data
 Sets of three of these give the data for one face, or triangle.
 Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
@@ -51,7 +52,7 @@ Index  		| short | 2  |
 			| 		| 4  | total
 
 
-## Single Vertex Data (Versions 1, 2, and 4)
+## Single Vertex Data
 Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
 position                | float[3] | 12  | Position of vertex (x, y, z)
