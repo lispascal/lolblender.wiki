@@ -5,9 +5,9 @@ Version 1 is the simplest. It has a header, a materials block, a meta-data block
 # Format (Versions 1, 2, and 4)
 Field | Type | Size (bytes) | Condition | Description
 ------|------|--------------|-----------|-------------
-header | SKN File Header  | 8	  | | contains matHeadersExist
-numMaterials | int	 | 4  | if matHeadersExist > 0 | number of Material Header blocks
-MaterialHeaders * \[numMaterials\] | Material Header Data | 80*numMaterials | if matHeadersExist > 0 |
+header | SKN File Header  | 8	  | | contains matsExist
+numMaterials | int	 | 4  | if matsExist > 0 | number of Material Header blocks
+MaterialHeaders * \[numMaterials\] | Material Header Data | 80*numMaterials | if matsExist > 0 |
 metaData | Meta-Data block | 12-60 |  | Contains numIndices & numVertices
 indices | Index Data\[numIndices\]  | 4 * numIndices	  | |
 vertices | Vertex Data\[numVertices\]  | 52 * numVertices | | 
@@ -20,7 +20,7 @@ Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
 magic | int  | 4	    | 
 version | short | 2			| 
-matHeadersExist | short | 2 		| 1 if material headers exist, 0 otherwise
+matsExist | short | 2 		| 1 if material headers exist, 0 otherwise
  |  | 8 		| total
 
 ### Material Headers
