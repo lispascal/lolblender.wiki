@@ -9,8 +9,8 @@ header | SKN File Header  | 8	  | | contains matsExist
 numMats| int	 | 4  | if matsExist > 0 | number of Material Header blocks
 MaterialHeaders * \[numMats\] | Material Header Data | 80*numMaterials | if matsExist > 0 |
 metaData | Meta-Data block | 12-60 |  | Contains numIndices & numVertices
-indices | Index Data\[numIndices\]  | 4 * numIndices	  | |
-vertices | Vertex Data\[numVertices\]  | 52 * numVertices | | 
+indices | Index Data * \[numIndices\]  | 4 * numIndices	  | |
+vertices | Vertex Data * \[numVertices\]  | 52 * numVertices | | 
 endTab | int[3] | 12 | version >= 2 | Unknown data
        |        | variable  |       | total   
 
