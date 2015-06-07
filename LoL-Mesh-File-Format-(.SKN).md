@@ -45,11 +45,12 @@ MetaData(v4)| ?   | 48 | Version 4 only. unknown meta data. First byte is 52 (0x
 
 ## Single Index Data
 Sets of three of these give the data for one face, or triangle.
+
 Field | Type | Size (bytes) | Description
 ------|------|--------------|-------------
 buffer 		| short | 2  | unused
-Index  		| short | 2  |
-			| 		| 4  | total
+Index  		| short | 2  | 
+                |       | 4  | total
 
 
 ## Single Vertex Data
