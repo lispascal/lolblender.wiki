@@ -7,7 +7,7 @@ Field | Type | Size (bytes) | Condition | Description
 ------|------|--------------|-----------|-------------
 header | SKN File Header  | 8	  | 
 numMaterials | int	 | 4  | if header.matHeadersExist > 0 | number of Material Header blocks
-MaterialHeaders\[numMaterials\] | Material Header Data | 80*numMaterials | if header.matHeadersExist > 0 |
+MaterialHeaders * \[numMaterials\] | Material Header Data | 80*numMaterials | if header.matHeadersExist > 0 |
 metaData | Meta-Data block | 12-60 |  | Contains numIndices & numVertices
 indices | Index Data\[numIndices\]  | 4 * numIndices	  | |
 vertices | Vertex Data\[numVertices\]  | 52 * numVertices | | 
