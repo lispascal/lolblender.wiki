@@ -5,7 +5,7 @@ Version 1 is the simplest. It has a header, a materials block, a meta-data block
 # Format (Versions 1, 2, and 4)
 Field | Type | Size (bytes) | Condition | Description
 ------|------|--------------|-----------|-------------
-header | [SKN File Header](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#skn-file-header-versions-1-2-and-4)  | 8	  | | contains matsExist
+header | [SKN File Header](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#skn-file-header)  | 8	  | | contains matsExist
 numMats| int	 | 4  | matsExist > 0 | number of Material Header blocks
 MaterialHeaders * \[numMats\] | [Material Header Data](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#material-headers) | 80*numMaterials | matsExist > 0 |
 metaData | [Meta-Data Block](https://github.com/lispascal/lolblender/wiki/LoL-Mesh-File-Format-(.SKN)#meta-data-block) | 12-60 |  | Contains numIndices & numVertices
