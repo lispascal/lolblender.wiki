@@ -5,8 +5,8 @@ Version 1 and 2 are alike, while version 4 is far different. All versions start 
 # Format (Versions 1 and 2)
 Field | Type | Size (bytes) | Condition | Description
 ------|------|--------------|-----------|-------------
-header | [SKL v1-2 File Header]()  | 20	  | | Holds numBones
-bones | [Bone Data]() * \[numBones\]  | 88 * numBones | | 
+header | [SKL v1-2 File Header](https://github.com/lispascal/lolblender/wiki/LoL-Skeleton-File-Format-(.SKL)#skl-file-header-versions-1-and-2)  | 20	  | | Holds numBones
+bones | [SKL v1-2 Bone Data](https://github.com/lispascal/lolblender/wiki/LoL-Skeleton-File-Format-(.SKL)#single-bone-data-versions-1-and-2) * \[numBones\]  | 88 * numBones | | 
 numBoneIDs | int | 4 | version == 2 | Holds number of bone IDs referred to by the Reordered Bone List
 Reordering | int * \[numBoneIDs\] | 4 * numBoneIDs  | version == 2 | A reordered list of the bones (by ID) above. It seems in version 2, this was put in so that order of bones in file didn't have to correspond to ID #
 
@@ -26,7 +26,7 @@ Field | Type | Size (bytes) | Description
 name | char[32] | 32	    | name of bone
 parentID | int | 4 | ID # of parent bone. -1 means no parent
 scale | float | 4 | Should be 1?
-matrix | float[3][4] | 48 | affine bone matrix \[\[x1, x2, x3, xt\], \[y1, y2, y3, y4\], \[z1, z2, z3, zt\]\]. After reading in, z should be inverted (whole bottom row set to itself * -1)
+matrix | float[3][4] | 48 | affine bone matrix \[\[x1, x2, x3, xt\], \[y1, y2, y3, yt\], \[z1, z2, z3, zt\]\]. After reading in, z should be inverted (whole bottom row set to itself * -1)
            |     | 88                   | total
 
 
